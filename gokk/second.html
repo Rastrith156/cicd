@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pipeline Gallery | DevOps Hub</title>
+    <meta name="description"
+        content="Browse all CI/CD pipeline templates with full documentation for Jenkins, SonarQube, Docker, and more." />
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-infinity"></i> DevOps Hub
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="second.html" class="active">Pipeline Gallery</a></li>
+            <li><a href="index.html#templates">Templates</a></li>
+            <li><a href="index.html#about">About</a></li>
+        </ul>
+        <a href="index.html" class="nav-cta"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="page-hero-content">
+            <span class="hero-badge"><i class="fa-solid fa-layer-group"></i> Full Gallery</span>
+            <h1>Pipeline <span class="gradient-text">Gallery &amp; Docs</span></h1>
+            <p>All templates with inline documentation, pipeline diagrams, and setup instructions.</p>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="jenkins">Jenkins</button>
+                <button class="filter-btn" data-filter="sonar">SonarQube / QA</button>
+                <button class="filter-btn" data-filter="docker">Docker</button>
+                <button class="filter-btn" data-filter="lang">Language</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PIPELINE DIAGRAM -->
+    <section class="pipeline-section">
+        <div class="section-header">
+            <span class="section-label">Workflow</span>
+            <h2>How the Pipeline Works</h2>
+        </div>
+        <div class="pipeline-diagram">
+            <div class="pd-step">
+                <div class="pd-icon"><i class="fa-brands fa-github"></i></div>
+                <div class="pd-label">1. Code Push</div>
+                <div class="pd-desc">Developer pushes code to GitHub/GitLab</div>
+            </div>
+            <div class="pd-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="pd-step">
+                <div class="pd-icon trigger"><i class="fa-brands fa-jenkins"></i></div>
+                <div class="pd-label">2. Jenkins Trigger</div>
+                <div class="pd-desc">Webhook triggers Jenkins build job</div>
+            </div>
+            <div class="pd-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="pd-step">
+                <div class="pd-icon build"><i class="fa-solid fa-hammer"></i></div>
+                <div class="pd-label">3. Build &amp; Test</div>
+                <div class="pd-desc">Compile, unit test, lint code</div>
+            </div>
+            <div class="pd-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="pd-step">
+                <div class="pd-icon sonar"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="pd-label">4. SonarQube QA</div>
+                <div class="pd-desc">Static analysis + quality gate</div>
+            </div>
+            <div class="pd-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="pd-step">
+                <div class="pd-icon docker"><i class="fa-brands fa-docker"></i></div>
+                <div class="pd-label">5. Docker Build</div>
+                <div class="pd-desc">Build &amp; push container image</div>
+            </div>
+            <div class="pd-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="pd-step">
+                <div class="pd-icon deploy"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div class="pd-label">6. Deploy</div>
+                <div class="pd-desc">Deploy to staging / production</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY GRID -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <span class="section-label">Templates</span>
+            <h2>All Pipeline Templates</h2>
+        </div>
+
+        <div class="gallery-grid">
+
+            <!-- JENKINS BASIC -->
+            <div class="gallery-card" data-cat="jenkins">
+                <div class="gc-top jenkins">
+                    <i class="fa-brands fa-jenkins"></i>
+                    <h3>Jenkins Basic Pipeline</h3>
+                </div>
+                <div class="gc-body">
+                    <p>Minimal Jenkinsfile to get started quickly. Includes Checkout → Build → Test → Deploy stages.</p>
+                    <div class="code-preview">
+                        <pre><code>pipeline {
+  agent any
+  stages {
+    stage('Build') { steps { sh 'mvn clean package' } }
+    stage('Test')  { steps { sh 'mvn test' } }
+    stage('Deploy'){ steps { sh './deploy.sh' } }
+  }
+}</code></pre>
+                    </div>
+                    <div class="gc-meta">
+                        <span><i class="fa-solid fa-file"></i> Jenkinsfile</span>
+                        <span><i class="fa-solid fa-tag"></i> Jenkins</span>
+                    </div>
+                </div>
+                <div class="gc-footer">
+                    <a href="templates/jenkins-basic/Jenkinsfile" download class="btn-download"><i
+                            class="fa-solid fa-download"></i> Download Jenkinsfile</a>
+                    <a href="templates/jenkins-basic/README.md" download class="btn-docs"><i
+                            class="fa-solid fa-book"></i> Docs</a>
+                </div>
+            </div>
+
+            <!-- SONARQUBE -->
+            <div class="gallery-card" data-cat="sonar">
+                <div class="gc-top sonar">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Jenkins + SonarQube QA</h3>
+                </div>
+                <div class="gc-body">
+                    <p>Pipeline with SonarQube scanner, quality gate wait, and assurance report generation.</p>
+                    <div class="code-preview">
+                        <pre><code>stage('SonarQube Analysis') {
+  steps {
+    withSonarQubeEnv('SonarQube') {
+      sh 'mvn sonar:sonar'
+    }
+  }
+}
+stage('Quality Gate') {
+  steps {
+    waitForQualityGate abortPipeline: true
+  }
+}</code></pre>
+                    </div>
+                    <div class="gc-meta">
+                        <span><i class="fa-solid fa-file"></i> Jenkinsfile + sonar-project.properties</span>
+                        <span><i class="fa-solid fa-tag"></i> QA / Assure</span>
+                    </div>
+                </div>
+                <div class="gc-footer">
+                    <a href="templates/jenkins-sonar/Jenkinsfile" download class="btn-download"><i
+                            class="fa-solid fa-download"></i> Download Jenkinsfile</a>
+                    <a href="templates/jenkins-sonar/sonar-project.properties" download class="btn-docs"><i
+                            class="fa-solid fa-download"></i> sonar.properties</a>
+                </div>
+            </div>
+
+            <!-- DOCKER -->
+            <div class="gallery-card" data-cat="docker">
+                <div class="gc-top docker">
+                    <i class="fa-brands fa-docker"></i>
+                    <h3>Docker + Jenkins CI</h3>
+                </div>
+                <div class="gc-body">
+                    <p>Builds Docker image, tags with build number, pushes to Docker Hub or private registry.</p>
+                    <div class="code-preview">
+                        <pre><code>stage('Docker Build') {
+  steps {
+    sh """
+      docker build -t myapp:${BUILD_NUMBER} .
+      docker push myregistry/myapp:${BUILD_NUMBER}
+    """
+  }
+}</code></pre>
+                    </div>
+                    <div class="gc-meta">
+                        <span><i class="fa-solid fa-file"></i> Jenkinsfile + Dockerfile</span>
+                        <span><i class="fa-solid fa-tag"></i> Docker</span>
+                    </div>
+                </div>
+                <div class="gc-footer">
+                    <a href="templates/docker-jenkins/Jenkinsfile" download class="btn-download"><i
+                            class="fa-solid fa-download"></i> Download Jenkinsfile</a>
+                    <a href="templates/docker-jenkins/Dockerfile" download class="btn-docs"><i
+                            class="fa-solid fa-download"></i> Dockerfile</a>
+                </div>
+            </div>
+
+            <!-- FULL PIPELINE -->
+            <div class="gallery-card featured" data-cat="jenkins">
+                <div class="gc-top full">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>Full CI/CD Pipeline <span class="badge-featured">Full Stack</span></h3>
+                </div>
+                <div class="gc-body">
+                    <p>Complete pipeline: Checkout → Lint → Build → Test → SonarQube → Docker → Deploy → Slack Notify.
+                    </p>
+                    <div class="code-preview">
+                        <pre><code>pipeline {
+  agent { docker { image 'maven:3.9' } }
+  stages {
+    stage('Lint')    { ... }
+    stage('Build')   { ... }
+    stage('Test')    { ... }
+    stage('Sonar')   { ... }
+    stage('Docker')  { ... }
+    stage('Deploy')  { ... }
+  }
+  post {
+    always { slackSend(...) }
+  }
+}</code></pre>
+                    </div>
+                    <div class="gc-meta">
+                        <span><i class="fa-solid fa-file"></i> Jenkinsfile + configs</span>
+                        <span><i class="fa-solid fa-tag"></i> Full Stack</span>
+                    </div>
+                </div>
+                <div class="gc-footer">
+                    <a href="templates/full-pipeline/Jenkinsfile" download class="btn-download"><i
+                            class="fa-solid fa-download"></i> Download Jenkinsfile</a>
+                    <a href="templates/full-pipeline/README.md" download class="btn-docs"><i
+                            class="fa-solid fa-book"></i> Full Docs</a>
+                </div>
+            </div>
+
+            <!-- MAVEN -->
+            <div class="gallery-card" data-cat="lang">
+                <div class="gc-top maven">
+                    <i class="fa-solid fa-coffee"></i>
+                    <h3>Java Maven Pipeline</h3>
+                </div>
+                <div class="gc-body">
+                    <p>Maven lifecycle pipeline with Surefire test results, JaCoCo coverage, and Nexus upload.</p>
+                    <div class="code-preview">
+                        <pre><code>stage('Maven Build') {
+  steps {
+    sh 'mvn clean install -DskipTests=false'
+    junit '**/target/surefire-reports/*.xml'
+    jacoco execPattern: '**/jacoco.exec'
+  }
+}</code></pre>
+                    </div>
+                    <div class="gc-meta">
+                        <span><i class="fa-solid fa-file"></i> Jenkinsfile</span>
+                        <span><i class="fa-solid fa-tag"></i> Java / Maven</span>
+                    </div>
+                </div>
+                <div class="gc-footer">
+                    <a href="templates/maven-pipeline/Jenkinsfile" download class="btn-download"><i
+                            class="fa-solid fa-download"></i> Download Jenkinsfile</a>
+                    <a href="templates/maven-pipeline/README.md" download class="btn-docs"><i
+                            class="fa-solid fa-book"></i> Docs</a>
+                </div>
+            </div>
+
+            <!-- NODE -->
+            <div class="gallery-card" data-cat="lang">
+                <div class="gc-top node">
+                    <i class="fa-brands fa-node-js"></i>
+                    <h3>Node.js CI Pipeline</h3>
+                </div>
+                <div class="gc-body">
+                    <p>Node.js project pipeline with npm ci, ESLint static analysis, Jest tests, and PM2 deploy.</p>
+                    <div class="code-preview">
+                        <pre><code>stage('Test') {
+  steps {
+    sh 'npm ci'
+    sh 'npm run lint'
+    sh 'npm test -- --coverage'
+  }
+}</code></pre>
+                    </div>
+                    <div class="gc-meta">
+                        <span><i class="fa-solid fa-file"></i> Jenkinsfile</span>
+                        <span><i class="fa-solid fa-tag"></i> Node.js</span>
+                    </div>
+                </div>
+                <div class="gc-footer">
+                    <a href="templates/node-pipeline/Jenkinsfile" download class="btn-download"><i
+                            class="fa-solid fa-download"></i> Download Jenkinsfile</a>
+                    <a href="templates/node-pipeline/README.md" download class="btn-docs"><i
+                            class="fa-solid fa-book"></i> Docs</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BACK LINK -->
+    <div class="back-section">
+        <a href="index.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><i class="fa-solid fa-infinity"></i> DevOps Hub</div>
+            <p>CI/CD Pipeline Templates — Jenkins · SonarQube · Docker</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="second.html">Gallery</a>
+                <a href="index.html#templates">Templates</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CI/CD Pipeline Templates | DevOps Hub</title>
+  <meta name="description" content="Download ready-to-use CI/CD pipeline templates for Jenkins, SonarQube, and quality assurance projects."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fa-solid fa-infinity"></i> DevOps Hub
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="second.html">Pipeline Gallery</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="second.html" class="nav-cta">View All Templates</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-rocket"></i> CI/CD &amp; DevOps</span>
+      <h1>Pipeline Templates<br/><span class="gradient-text">for Jenkins &amp; QA</span></h1>
+      <p>Download professional, ready-to-use CI/CD pipeline templates. Integrate Jenkins automation with SonarQube quality assurance out of the box.</p>
+      <div class="hero-actions">
+        <a href="#templates" class="btn btn-primary"><i class="fa-solid fa-download"></i> Get Templates</a>
+        <a href="second.html" class="btn btn-outline"><i class="fa-solid fa-eye"></i> Browse Gallery</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Templates</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Categories</span></div>
+        <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Downloads</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pipeline-anim">
+        <div class="pipe-step active"><i class="fa-brands fa-github"></i><span>Source</span></div>
+        <div class="pipe-line"></div>
+        <div class="pipe-step"><i class="fa-solid fa-flask"></i><span>Build</span></div>
+        <div class="pipe-line"></div>
+        <div class="pipe-step"><i class="fa-solid fa-shield-halved"></i><span>Test</span></div>
+        <div class="pipe-line"></div>
+        <div class="pipe-step"><i class="fa-solid fa-cloud-arrow-up"></i><span>Deploy</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES BAR -->
+  <section class="features-bar">
+    <div class="feature-item"><i class="fa-brands fa-jenkins"></i><span>Jenkins Ready</span></div>
+    <div class="feature-item"><i class="fa-solid fa-bug-slash"></i><span>SonarQube Integrated</span></div>
+    <div class="feature-item"><i class="fa-solid fa-code-branch"></i><span>GitOps Friendly</span></div>
+    <div class="feature-item"><i class="fa-brands fa-docker"></i><span>Docker Support</span></div>
+    <div class="feature-item"><i class="fa-solid fa-circle-check"></i><span>QA Assurance</span></div>
+  </section>
+
+  <!-- TEMPLATES SECTION -->
+  <section class="templates" id="templates">
+    <div class="section-header">
+      <span class="section-label">Downloads</span>
+      <h2>Choose Your Template</h2>
+      <p>Pick a template that fits your stack. All templates include Jenkinsfile, SonarQube config, and setup docs.</p>
+    </div>
+    <div class="template-grid">
+
+      <!-- Card 1 -->
+      <div class="template-card" data-category="Jenkins">
+        <div class="card-header jenkins">
+          <i class="fa-brands fa-jenkins"></i>
+          <span class="card-badge">Most Popular</span>
+        </div>
+        <div class="card-body">
+          <h3>Jenkins Basic Pipeline</h3>
+          <p>A simple declarative Jenkinsfile with build, test, and deploy stages. Perfect for beginners.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Declarative syntax</li>
+            <li><i class="fa-solid fa-check"></i> Multi-stage pipeline</li>
+            <li><i class="fa-solid fa-check"></i> Email notifications</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">Jenkins</span>
+          <a href="templates/jenkins-basic/Jenkinsfile" download class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="template-card" data-category="SonarQube">
+        <div class="card-header sonar">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="card-badge">Recommended</span>
+        </div>
+        <div class="card-body">
+          <h3>Jenkins + SonarQube QA</h3>
+          <p>Full pipeline with SonarQube static analysis, quality gate enforcement, and assurance reports.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> SonarQube analysis</li>
+            <li><i class="fa-solid fa-check"></i> Quality gate check</li>
+            <li><i class="fa-solid fa-check"></i> Code coverage</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">QA / Assure</span>
+          <a href="templates/jenkins-sonar/Jenkinsfile" download class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="template-card" data-category="Docker">
+        <div class="card-header docker">
+          <i class="fa-brands fa-docker"></i>
+        </div>
+        <div class="card-body">
+          <h3>Docker + Jenkins CI</h3>
+          <p>Build and push Docker images automatically. Includes Docker-in-Docker agent configuration.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Docker build &amp; push</li>
+            <li><i class="fa-solid fa-check"></i> Registry support</li>
+            <li><i class="fa-solid fa-check"></i> Container testing</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">Docker</span>
+          <a href="templates/docker-jenkins/Jenkinsfile" download class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="template-card" data-category="Full">
+        <div class="card-header full">
+          <i class="fa-solid fa-layer-group"></i>
+          <span class="card-badge">Full Stack</span>
+        </div>
+        <div class="card-body">
+          <h3>Full CI/CD Pipeline</h3>
+          <p>Complete end-to-end pipeline: lint → build → test → sonar → docker → deploy → notify.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> All stages included</li>
+            <li><i class="fa-solid fa-check"></i> Slack notifications</li>
+            <li><i class="fa-solid fa-check"></i> Rollback support</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">Full Stack</span>
+          <a href="templates/full-pipeline/Jenkinsfile" download class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="template-card" data-category="Maven">
+        <div class="card-header maven">
+          <i class="fa-solid fa-coffee"></i>
+        </div>
+        <div class="card-body">
+          <h3>Java Maven Pipeline</h3>
+          <p>Optimized for Java Maven projects with JUnit testing, JAR packaging, and artifact publishing.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> Maven build lifecycle</li>
+            <li><i class="fa-solid fa-check"></i> JUnit test reports</li>
+            <li><i class="fa-solid fa-check"></i> Nexus artifact upload</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">Java / Maven</span>
+          <a href="templates/maven-pipeline/Jenkinsfile" download class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="template-card" data-category="Node">
+        <div class="card-header node">
+          <i class="fa-brands fa-node-js"></i>
+        </div>
+        <div class="card-body">
+          <h3>Node.js CI Pipeline</h3>
+          <p>Node.js pipeline with npm install, ESLint, Jest unit tests, and deployment to server or cloud.</p>
+          <ul class="card-features">
+            <li><i class="fa-solid fa-check"></i> npm &amp; yarn support</li>
+            <li><i class="fa-solid fa-check"></i> ESLint &amp; Jest</li>
+            <li><i class="fa-solid fa-check"></i> PM2 deploy</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">Node.js</span>
+          <a href="templates/node-pipeline/Jenkinsfile" download class="btn-download"><i class="fa-solid fa-download"></i> Download</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="view-all-wrap">
+      <a href="second.html" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> View Full Gallery &amp; Docs</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <span class="section-label">About</span>
+      <h2>Built for CI/CD Projects</h2>
+      <p>This template hub is designed for DevOps teams and students working with Jenkins pipelines and quality assurance tools like SonarQube. Each template is documented and ready to plug in to your project.</p>
+      <a href="second.html" class="btn btn-outline">Explore Pipeline Gallery <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="about-cards">
+      <div class="about-card"><i class="fa-brands fa-jenkins"></i><h4>Jenkins</h4><p>Declarative &amp; scripted pipelines</p></div>
+      <div class="about-card"><i class="fa-solid fa-shield-halved"></i><h4>SonarQube</h4><p>Static code analysis &amp; quality gates</p></div>
+      <div class="about-card"><i class="fa-solid fa-circle-check"></i><h4>QA Assurance</h4><p>Automated test coverage reports</p></div>
+      <div class="about-card"><i class="fa-brands fa-docker"></i><h4>Docker</h4><p>Containerised build agents</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand"><i class="fa-solid fa-infinity"></i> DevOps Hub</div>
+      <p>CI/CD Pipeline Templates — Jenkins · SonarQube · Docker</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="second.html">Gallery</a>
+        <a href="#templates">Templates</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

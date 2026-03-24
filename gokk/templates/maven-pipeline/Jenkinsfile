@@ -1,0 +1,92 @@
+# Java Maven Jenkins Pipeline
+
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven-3.9'
+        jdk   'JDK-17'
+    }
+
+    environment {
+        NEXUS_URL   = 'http://nexus.example.com:8081'
+        NEXUS_REPO  = 'releases'
+        NEXUS_CREDS = 'nexus-credentials'
+        GROUP_ID    = 'com.example'
+        ARTIFACT_ID = 'my-java-app'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+
+        stage('Maven Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                sh 'mvn test'
+            }
+            post {
+                always {
+                    junit '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('Code Coverage') {
+            steps {
+                sh 'mvn jacoco:report'
+            }
+            post {
+                always {
+                    jacoco(
+                        execPattern: '**/target/jacoco.exec',
+                        classPattern: '**/target/classes',
+                        sourcePattern: '**/src/main/java',
+                        exclusionPattern: '**/test/**'
+                    )
+                }
+            }
+        }
+
+        stage('Package JAR') {
+            steps {
+                sh 'mvn package -DskipTests'
+                archiveArtifacts artifacts: 'target/*.jar'
+            }
+        }
+
+        stage('Publish to Nexus') {
+            when { branch 'main' }
+            steps {
+                nexusArtifactUploader(
+                    nexusVersion: 'nexus3',
+                    protocol: 'http',
+                    nexusUrl: "${NEXUS_URL}",
+                    groupId: "${GROUP_ID}",
+                    version: "${env.BUILD_NUMBER}",
+                    repository: "${NEXUS_REPO}",
+                    credentialsId: "${NEXUS_CREDS}",
+                    artifacts: [[
+                        artifactId: "${ARTIFACT_ID}",
+                        classifier: '',
+                        file: "target/${ARTIFACT_ID}.jar",
+                        type: 'jar'
+                    ]]
+                )
+            }
+        }
+    }
+
+    post {
+        always { cleanWs() }
+        success { echo "Maven pipeline completed successfully!" }
+        failure { echo "Maven pipeline failed. Check logs." }
+    }
+}
